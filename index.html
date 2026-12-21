@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#101a21"><meta name="description" content="Bora Bingo: simulador de bingo com sorteio manual e cartelas para impressão.">
+  <title>Bora Bingo</title>
+  <link rel="stylesheet" href="style.css"><script defer src="vendor/jspdf.umd.min.js"></script><script defer src="print-art.js"></script><script defer src="print-cards.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header class="topbar"><a class="site-name" href="#" aria-label="Bora Bingo, início">Bora <strong>Bingo</strong></a><button class="nav-toggle" id="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-actions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button><nav class="header-actions" id="nav-actions" aria-label="Ações do jogo"><button class="ghost" id="help-button" aria-label="Como funciona?" title="Como funciona?"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4 2c-1 .7-1.6 1-1.6 2.5M12 17h.01"/></svg><span>Como funciona?</span></button><button class="ghost" id="print-button" aria-label="Gerar cartelas para impressão" title="Gerar cartelas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H3V9h18v9h-3"/><path d="M6 14h12v7H6zM17 11h1"/></svg><span>Gerar cartelas</span></button><button class="ghost" id="history-button" aria-label="Histórico" title="Histórico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg><span>Histórico</span></button><button class="ghost" id="reset-button" aria-label="Nova partida" title="Nova partida"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 8M4 4v6h6"/></svg><span>Nova partida</span></button><button class="icon-button" id="sound" aria-label="Ativar sons" aria-pressed="false" title="Ativar sons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/></svg><span class="nav-label">Som</span></button><button class="icon-button" id="settings-button" aria-label="Configurações" title="Configurações"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg><span class="nav-label">Configurações</span></button></nav></header>
+<main>
+
+<div class="game-layout">
+<section class="machine-panel" aria-label="Máquina de bingo">
+ <div class="machine-stage" id="machine-stage">
+ <svg class="machine" viewBox="100 20 420 420" role="img" aria-label="Globo dourado de bingo com bolas coloridas">
+ <defs>
+  <linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="155" y1="45" x2="455" y2="405"><stop stop-color="#ad7b34"/><stop offset=".17" stop-color="#e6c47e"/><stop offset=".27" stop-color="#fff0bd"/><stop offset=".38" stop-color="#b98539"/><stop offset=".52" stop-color="#edcc82"/><stop offset=".58" stop-color="#f9e3a7"/><stop offset=".72" stop-color="#ba8740"/><stop offset="1" stop-color="#735026"/></linearGradient>
+  <linearGradient id="gold-sheen" gradientUnits="userSpaceOnUse" x1="165" y1="50" x2="440" y2="395"><stop stop-color="#fff9e3" stop-opacity=".9"/><stop offset=".3" stop-color="#fff0c9" stop-opacity=".55"/><stop offset=".65" stop-color="#ffe3a0" stop-opacity=".08"/><stop offset="1" stop-color="#ffe3a0" stop-opacity="0"/></linearGradient>
+  <linearGradient id="handle-metal" x1="0" x2="1"><stop stop-color="#5d6b6d"/><stop offset=".32" stop-color="#34484d"/><stop offset="1" stop-color="#14252c"/></linearGradient>
+  <radialGradient id="glass" cx="34%" cy="23%" r="78%"><stop stop-color="#b9c8b6" stop-opacity=".09"/><stop offset=".55" stop-color="#526c62" stop-opacity=".025"/><stop offset="1" stop-color="#0d1b22" stop-opacity=".08"/></radialGradient>
+  <filter id="shadow" x="-25%" y="-150%" width="150%" height="400%"><feGaussianBlur stdDeviation="7"/></filter>
+  <filter id="contact-shadow" x="-15%" y="-200%" width="130%" height="500%"><feGaussianBlur stdDeviation="2.5"/></filter>
+  <filter id="metal-depth" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx=".5" dy="1.3" stdDeviation=".7" flood-color="#030a0d" flood-opacity=".55"/></filter>
+  <clipPath id="cage-clip"><circle cx="300" cy="198" r="151"/></clipPath>
+ </defs>
+ <g aria-hidden="true">
+  <ellipse cx="303" cy="420" rx="174" ry="10" fill="#03090d" opacity=".48" filter="url(#shadow)"/>
+  <ellipse cx="298" cy="416" rx="144" ry="5" fill="#e4bd72" opacity=".05" filter="url(#shadow)"/>
+  <ellipse cx="300" cy="415" rx="132" ry="3.5" fill="#020609" opacity=".7" filter="url(#contact-shadow)"/>
+ </g>
+ <g filter="url(#metal-depth)" stroke="url(#gold)" stroke-width="9" stroke-linecap="round">
+  <path id="machine-frame" d="M204 256 L137 399 Q132 410 148 410 H453 Q468 410 460 399 L392 256" fill="none"/>
+  <use href="#machine-frame" stroke="url(#gold-sheen)" stroke-width="1.8" transform="translate(-1 -1)"/>
+  <g stroke-width="3"><path id="frame-braces" d="M158 391 H441 M195 290 H405" fill="none"/></g>
+  <use href="#frame-braces" stroke="url(#gold-sheen)" stroke-width=".8" transform="translate(0 -.6)"/>
+ </g>
+ <circle cx="300" cy="198" r="154" fill="url(#glass)" stroke="url(#gold)" stroke-width="6"/>
+ <circle cx="299.3" cy="197.3" r="154" fill="none" stroke="url(#gold-sheen)" stroke-width="1.3"/>
+ <g clip-path="url(#cage-clip)" id="cage-balls"></g>
+ <g id="cage-wires" fill="none" stroke="url(#gold)" stroke-width="3.5" filter="url(#metal-depth)"><g id="cage-mesh"><ellipse cx="300" cy="198" rx="151" ry="56" transform="rotate(-24 300 198)"/><ellipse cx="300" cy="198" rx="151" ry="102" transform="rotate(-24 300 198)"/><ellipse cx="300" cy="198" rx="151" ry="136" transform="rotate(-24 300 198)"/><ellipse cx="300" cy="198" rx="48" ry="151" transform="rotate(-24 300 198)"/><ellipse cx="300" cy="198" rx="98" ry="151" transform="rotate(-24 300 198)"/><ellipse cx="300" cy="198" rx="134" ry="151" transform="rotate(-24 300 198)"/><path d="M238 60 L361 336"/><path d="M160 258 L438 138"/></g><use href="#cage-mesh" stroke="url(#gold-sheen)" stroke-width=".85" transform="translate(-.55 -.55)"/></g>
+ <g filter="url(#metal-depth)" stroke="url(#gold)" stroke-width="8" stroke-linecap="round"><path id="machine-crank" d="M442 196 H469 V239 H488" fill="none"/><use href="#machine-crank" stroke="url(#gold-sheen)" stroke-width="1.5" transform="translate(-.8 -.8)"/></g><rect x="478" y="224" width="16" height="32" rx="8" fill="url(#handle-metal)" stroke="#b39153" stroke-width="1.5"/>
+ <circle cx="443" cy="197" r="12" fill="url(#gold)"/><circle cx="443" cy="197" r="5" fill="#514323"/>
+ <path d="M292 351 V370 Q292 380 310 380 H358" stroke="url(#gold)" stroke-width="6" fill="none" stroke-linecap="round"/>
+ </svg>
+ <div class="drawn-ball-wrap" id="drawn-ball-wrap"><div class="drawn-ball" id="drawn-ball"><span id="ball-letter">?</span><strong id="ball-number">?</strong></div></div>
+ </div>
+ <div class="machine-bottom"><div class="draw-progress"><div class="count-line"><div class="progress-total"><strong id="draw-count">00</strong><span class="progress-separator">/</span><span class="max-label">75</span><span class="progress-caption">sorteadas</span></div></div><div class="progress-track" id="draw-progress" role="progressbar" aria-label="Bolas sorteadas" aria-valuemin="0" aria-valuemax="75" aria-valuenow="0"><div id="progress"></div></div></div><button class="draw-button" id="draw-button"><span id="draw-label">Sortear</span></button><span class="sr-only" id="draw-hint">Pressione espaço para sortear</span><section class="recent-strip" aria-label="Últimas cinco bolas sorteadas"><div class="recent-balls" id="recent-balls" role="list"></div></section><span id="last-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span></div>
+</section>
+</div>
+<section class="board-panel"><div class="board-heading"><h2>Números</h2><div class="board-legend"><span><i></i> Sorteado</span><span><i></i> Último</span></div></div><div id="number-board" class="number-board" aria-label="Painel dos números sorteados"></div><span id="board-summary" class="sr-only" role="status">0 de 75 sorteados</span></section>
+</main>
+<dialog id="settings-dialog"><div class="dialog-heading"><h2>Configurações</h2><button class="close-button" aria-label="Fechar">×</button></div><label class="setting"><span><strong>Anunciar números</strong><small id="voice-name">Português do Brasil</small></span><input type="checkbox" id="voice-toggle"></label><button class="voice-preview" id="test-voice" type="button">Testar voz</button><label class="setting"><span><strong>Efeitos sonoros</strong></span><input type="checkbox" id="sound-toggle"></label><button class="primary-small" id="save-settings">Salvar</button></dialog>
+<dialog id="reset-dialog"><div class="dialog-heading"><h2>Começar de novo?</h2><button class="close-button" aria-label="Fechar">×</button></div><p>O histórico e os números sorteados serão apagados, e o registro de cartelas emitidas será reiniciado.</p><div class="dialog-actions"><button class="ghost" id="cancel-reset">Continuar partida</button><button class="primary-small" id="confirm-reset">Nova partida</button></div></dialog>
+<dialog id="history-dialog"><div class="dialog-heading"><h2>Histórico</h2><button class="close-button" aria-label="Fechar">×</button></div><div id="full-history" class="full-history"></div></dialog>
+<dialog id="print-dialog" aria-labelledby="print-title"><div class="dialog-heading"><div class="print-heading"><span class="print-heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H3V9h18v9h-3"/><path d="M6 14h12v7H6zM17 11h1"/></svg></span><h2 id="print-title">Cartelas</h2></div><button class="close-button" id="close-print" aria-label="Fechar">×</button></div><div class="print-form"><label for="print-quantity">Quantidade<input id="print-quantity" type="number" inputmode="numeric" min="1" max="500" step="1" value="15" title="De 1 a 500 cartelas" required></label><button class="primary-small" id="generate-cards" type="button">Gerar</button></div><div class="print-details"><span id="print-pages">4 folhas</span></div><p id="print-status" class="print-status" role="status" aria-live="polite"></p><div id="print-result" class="print-result" role="status" aria-live="polite" hidden><div class="print-ready"><span class="print-file-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H6v18h12V7zM14 3v5h4M9 12h6M9 16h4"/></svg></span><div class="print-file-info"><strong>PDF pronto</strong><span id="print-summary"></span></div><button class="primary-small" id="download-cards" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v5h14v-5"/></svg>Baixar PDF</button></div></div></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"><div class="dialog-heading"><div class="help-heading"><span class="help-heading-icon" aria-hidden="true">?</span><h2 id="help-title">Como funciona?</h2></div><button class="close-button" aria-label="Fechar">×</button></div><p class="help-intro">O <strong>Bora Bingo</strong> é um simulador gratuito para brincadeiras em família e entre amigos, feito para diversão, sem fins lucrativos.</p><ol class="help-steps"><li>Gere as cartelas, baixe o PDF e imprima.</li><li>Combine o padrão vencedor: linha, coluna, diagonal ou cartela cheia. Depois, clique em <strong>Sortear</strong>. São 75 números, sem repetição.</li><li>Marque os números nas cartelas e confira o vencedor com o grupo. A conferência é manual.</li></ol><section class="help-use" aria-labelledby="help-use-title"><h3 id="help-use-title">Regras de uso</h3><p>É proibida a venda, revenda ou comercialização das cartelas geradas, assim como a utilização do site para fins comerciais ou para obter lucro.</p><p>Use com respeito e responsabilidade, sem práticas que causem prejuízo ou dano às pessoas ou à sociedade.</p></section><button class="primary-small" id="help-dismiss" type="button">Entendi</button></dialog>
+<div id="toast" class="toast" role="status"></div>
+</body></html>
+
+
+
+
+
+
+
+
+
+
+

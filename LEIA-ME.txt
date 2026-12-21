@@ -1,0 +1,62 @@
+BORA BINGO — SIMULADOR WEB
+
+COMO ABRIR
+Abra o arquivo index.html com dois cliques. Use um navegador atualizado, como Chrome, Edge ou Firefox. Mantenha todos os arquivos e as pastas vendor e assets dentro da pasta Bingo.
+
+NO SMARTPHONE
+Use o botão "Menu" no topo para acessar Como funciona, Gerar cartelas, Histórico, Nova partida, Som e Configurações. A máquina e o botão Sortear continuam na tela principal. Os modais permitem rolagem interna; em telas na horizontal, a máquina e os controles se organizam lado a lado quando há largura suficiente.
+
+PROPÓSITO E REGRAS DE USO
+O Bora Bingo é gratuito e voltado a brincadeiras em família e entre amigos, sem fins lucrativos. É proibida a venda, revenda ou comercialização das cartelas geradas e o uso do site para fins comerciais ou para obter lucro. O uso deve ser respeitoso e responsável, sem prejuízo ou dano a pessoas ou à sociedade.
+O botão "Como funciona?", na navegação, apresenta essas regras e um resumo do jogo.
+
+COMO JOGAR
+- Clique em "Sortear" ou pressione a barra de espaço.
+- A máquina gira e libera uma bola. Aguarde o fim da animação para sortear outra.
+- Os números não se repetem. O painel destaca todos os sorteados e a última bola.
+- O sorteio usa crypto.getRandomValues do navegador, com seleção sem viés de módulo entre os números ainda disponíveis. A animação não interfere na escolha.
+- O sorteio é exclusivamente MANUAL. Não existe modo automático.
+- A máquina fica ampliada no centro da tela. A faixa abaixo do botão "Sortear" mostra as cinco bolas mais recentes, incluindo a atual, da mais nova à mais antiga. Consulte a ordem completa no botão "Histórico", na barra de navegação.
+- O jogo usa exclusivamente 75 bolas, de 1 a 75, organizadas nas letras B, I, N, G e O.
+- Configurações: efeitos sonoros e anúncio por voz.
+- A narração prioriza vozes brasileiras com indicação Natural/Neural quando disponíveis; entre as vozes comuns, dá preferência à Maria ou à voz brasileira do Google. O nome selecionado aparece nas configurações. Use "Testar voz" para ouvir uma amostra; para narrar os sorteios, ative "Anunciar números" e clique em "Salvar".
+- "Nova partida" pede confirmação antes de apagar o histórico.
+
+CARTELAS PARA IMPRESSÃO
+1. Clique em "Gerar cartelas" na barra superior. No celular, abra "Menu" e escolha "Gerar cartelas".
+2. Informe uma quantidade inteira de 1 a 500 cartelas e clique em "Gerar".
+3. Clique em "Baixar PDF". O arquivo reúne o lote completo em papel A4, com quatro cartelas por folha e guias de corte. Se o lote não for múltiplo de quatro, a última folha terá apenas as cartelas restantes.
+4. Imprima em tamanho real (100%). Recorte pelas guias pontilhadas.
+
+Cada cartela tem 24 números e um trevo de centro livre. As colunas respeitam B: 1-15, I: 16-30, N: 31-45, G: 46-60 e O: 61-75. O desenho é inspirado na referência em preto e branco, com título manuscrito e casas arredondadas.
+O gerador usa a mesma fonte segura do navegador. As escolhas das cartelas não dependem dos números que já foram sorteados na partida.
+O registro bloqueia combinações repetidas, incluindo as que apenas reorganizam os mesmos 24 números. O registro vale para todos os lotes desta partida neste navegador, inclusive depois de recarregar a página. Por exemplo: gerar 15 e depois mais 15 reserva 30 combinações diferentes.
+O último lote pode ser baixado novamente, inclusive após recarregar a página; baixar novamente não gera novas cartelas. As combinações anteriores permanecem reservadas, mesmo quando apenas o último lote está disponível para baixar.
+O botão "Nova partida" limpa o histórico de sorteios e o registro das cartelas, reiniciando a numeração. Não há acompanhamento das cartelas nem detecção de vencedores.
+Para manter o registro entre lotes, é necessário permitir o armazenamento local. Se não for possível salvar, o PDF novo não é liberado. Não limpe os dados do navegador nem troque de navegador ou dispositivo durante a mesma partida. Conduza a geração em uma única aba.
+Quando o navegador oferece Web Locks, o Bora Bingo mantém apenas uma aba com permissão para alterar a partida. Uma segunda aba fica bloqueada; use a primeira ou feche-a e recarregue a segunda. Sem esse recurso, a orientação de usar uma única aba continua necessária.
+O registro das cartelas é preservado mesmo quando o componente de impressão não carrega. Se a leitura inicial do armazenamento falhar, o jogo não grava por cima de um histórico que não conseguiu recuperar.
+Há um limite de 10.000 cartelas por partida para manter o registro local administrável. Lotes grandes podem levar alguns segundos para gerar o PDF.
+Cartelas diferentes ainda podem completar juntas, dependendo do padrão combinado; combinações únicas não eliminam a possibilidade de empate.
+
+INFORMAÇÕES
+O jogo funciona localmente, sem instalação, cadastro ou servidor. A interface usa fontes do sistema e não depende de serviços externos.
+Histórico e preferências são salvos neste navegador quando o armazenamento local está disponível. Ao mover a pasta, trocar de navegador, usar navegação privada ou limpar os dados, o histórico pode não permanecer. Em navegadores que bloqueiam armazenamento em arquivos locais, a partida permanece apenas enquanto a página estiver aberta.
+Se o salvamento falhar, o site avisa: mantenha a aba aberta para não perder a partida. Se o histórico salvo estiver inválido, o sorteio fica bloqueado até você confirmar uma nova partida. Se uma alteração em outra aba for detectada, a aba antiga pausa para evitar sobrescrever o histórico. Conduza cada partida em uma única aba.
+Se o gerador seguro do navegador estiver indisponível, o site não realiza sorteios com uma fonte alternativa.
+Os sons são desligados por padrão. O anúncio de números depende do suporte de voz em português do navegador e do sistema operacional; algumas vozes podem exigir conexão.
+O desenho da máquina foi recriado para a web a partir da referência visual; o APK não é necessário para executar o site. Nenhum código do APK é executado.
+Simulador recreativo, sem apostas ou pagamentos.
+
+ARQUIVOS
+index.html — estrutura da página
+style.css — interface responsiva e animações
+app.js — sorteio, histórico e configurações
+print-cards.js — geração de combinações únicas e PDF A4
+print-art.js — desenho vetorial do título das cartelas
+vendor — biblioteca PDF local e sua licença
+assets — licença da fonte aberta usada no título
+LEIA-ME.txt — instruções
+AUDITORIA.md — escopo, resultados e limites da revisão técnica
+
+
